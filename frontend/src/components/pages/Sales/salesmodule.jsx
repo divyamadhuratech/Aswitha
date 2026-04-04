@@ -1,10 +1,10 @@
 import React from "react";
-import { FileText, Truck, FileCheck, Receipt, FileMinus, CreditCard } from "lucide-react";
+import { FileText, Plus, FileCheck, Receipt, FileMinus, CreditCard } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-
 /**
  * SalesCard - A reusable card component for the Sales Module.
  */
+
 const SalesCard = ({ title, subtitle, icon: Icon, bgColor, iconColor, onClick }) => {
     return (
         <div
@@ -36,28 +36,28 @@ const SalesModule = () => {
             action: () => navigate("/sales/quotations"),
         },
         {
-            title: "Sales DC",
-            subtitle: "Delivery challans",
-            icon: Truck,
+            title: "Perform Invoice",
+            subtitle: "Create sales invoices",
+            icon:  Plus,
             bgColor: "bg-purple-50",
             iconColor: "text-purple-600",
-            action: () => console.log("Sales DC Clicked"),
+            action: () => navigate("/sales/perform"),
         },
         {
-            title: "Service Invoice",
-            subtitle: "Job-linked invoicing",
+            title: "Sales Dc Entry",
+            subtitle: "Record sales delivery challans",
             icon: FileCheck,
             bgColor: "bg-green-50",
             iconColor: "text-green-600",
-            action: () => navigate("/sales/service-invoices"),
+            action: () => navigate("/sales/sde"),
         },
         {
-            title: "Direct Invoice",
-            subtitle: "Non-job invoices",
+            title: "Sales Invoice",
+            subtitle: "Sales",
             icon: Receipt,
             bgColor: "bg-orange-50",
             iconColor: "text-orange-600",
-            action: () => console.log("Direct Invoice Clicked"),
+            action: () => navigate("/sales/slsinvc"),
         },
         {
             title: "Credit Note",

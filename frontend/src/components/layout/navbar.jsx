@@ -16,7 +16,6 @@ const Navbar = () => {
 
 
   return (
-
     <div className="w-full flex items-center justify-between px-7 h-16 bg-white shadow-lg" style={{ paddingRight: 'calc(1.75rem + var(--scrollbar-compensation, 0px))' }}>
       <div>
         <h3 className="text-lg font-[Arial] text-[24px] text-[#155DFC]  leading-[36px] font-[700]">Admin Software</h3>
@@ -38,7 +37,6 @@ const Navbar = () => {
           ))}
         </ul>
       </nav>
-
     </div>
   );
 };

@@ -4,152 +4,185 @@ function Debitnote() {
   const navigate = useNavigate();
 
   return (
-    <div className="p-4 flex flex-col min-h-screen">
-      {/* Main Container */}
-      <div className="border rounded-xl p-6 bg-white flex-grow">
+    <div className="w-full min-h-screen bg-gray-100 text-sm md:text-base flex flex-col overflow-x-hidden">
 
-        {/* Header */}
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-lg font-semibold">Debit Note</h2>
+      {/* MAIN CONTAINER */}
+      <div className="flex-1 bg-white border p-4 flex flex-col min-w-0">
 
-          <div className="flex gap-2">
-            <button className="border px-3 py-1.5 rounded-lg">NEW</button>
-            <button className="border px-3 py-1.5 rounded-lg">EDIT</button>
-            <button className="border px-3 py-1.5 rounded-lg bg-black text-white">SAVE</button>
-            <button className="border px-3 py-1.5 rounded-lg">CLOSE</button>
-          </div>
+        {/* TOP MENU */}
+        <div className="flex flex-wrap gap-2 border-b pb-2 mb-3">
+          {["NEW", "EDIT", "SAVE", "RESET", "DELETE", "PRINT", "CLOSE"].map((btn) => (
+            <button key={btn} className="px-4 py-2 border text-sm rounded bg-gray-50">
+              {btn}
+            </button>
+          ))}
         </div>
 
-        {/* Top Form */}
-        <div className="grid grid-cols-3 gap-4 mb-4">
-          <div>
-            <label className="text-sm">NAME</label>
-            <select className="w-full border rounded-lg px-3 py-2 mt-1">
-              <option>Select supplier</option>
-            </select>
+        {/* FORM AREA */}
+        <div className="flex-1 overflow-auto space-y-3 min-w-0">
+
+          {/* ROW 1 */}
+          <div className="flex flex-wrap items-center gap-3 min-w-0">
+            <span className="w-20 font-medium">NAME:</span>
+
+            <input className="border px-3 py-2 rounded flex-1 min-w-[150px]" />
+
+            <input
+              className="border px-3 py-2 rounded flex-1 min-w-[200px]"
+              value="(OLD) THE PROFESSIONAL COURIERS"
+              readOnly
+            />
+
+            <span>CR NO:</span>
+            <input className="border px-3 py-2 w-24 rounded shrink-0" value="014" readOnly />
+
+            <span>DATE:</span>
+            <input type="date" className="border px-3 py-2 rounded shrink-0" />
           </div>
 
-          <div>
-            <label className="text-sm">ORDER</label>
-            <input className="w-full border rounded-lg px-3 py-2 mt-1 bg-gray-100" value="014" readOnly />
+          {/* ROW 2 */}
+          <div className="flex flex-wrap items-center gap-3 min-w-0">
+            <span className="w-20 font-medium">BILL NO:</span>
+            <input className="border px-3 py-2 w-40 rounded shrink-0" value="00279" readOnly />
+
+            <span>REMARKS:</span>
+            <input className="border px-3 py-2 flex-1 min-w-[150px] rounded" defaultValue="FAULT" />
+
+            <span>BILL DATE:</span>
+            <input type="date" className="border px-3 py-2 rounded shrink-0" />
           </div>
 
-          <div>
-            <label className="text-sm">Date</label>
-            <input type="date" className="w-full border rounded-lg px-3 py-2 mt-1" />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4 mb-4">
-          <div>
-            <label className="text-sm">BILL NO</label>
-            <input className="w-full border rounded-lg px-3 py-2 mt-1 bg-gray-100" value="00279" readOnly />
-          </div>
-
-          <div>
-            <label className="text-sm">BILL DATE</label>
-            <input type="date" className="w-full border rounded-lg px-3 py-2 mt-1" />
-          </div>
-        </div>
-
-        {/* Item Type */}
-        <div className="mb-4">
-          <p className="text-sm font-medium mb-2">Item Type</p>
-          <div className="flex gap-6">
+          {/* TYPE */}
+          <div className="flex items-center gap-6">
             <label className="flex items-center gap-2">
-              <input type="radio" name="type" defaultChecked /> Service
+              <input type="radio" defaultChecked /> SERVICE
             </label>
             <label className="flex items-center gap-2">
-              <input type="radio" name="type" /> Spare
+              <input type="radio" /> SPARES
             </label>
           </div>
-        </div>
 
-        {/* Item Entry */}
-        <div className="border rounded-lg p-4">
-          <div className="grid grid-cols-7 gap-3 mb-3">
-            <input placeholder="HSN" className="border rounded-lg px-2 py-2" />
-            <select className="border rounded-lg px-2 py-2">
-              <option>Select item</option>
-            </select>
-            <input placeholder="Price" className="border rounded-lg px-2 py-2" />
-            <input placeholder="Qty" className="border rounded-lg px-2 py-2" />
-            <input placeholder="Discount%" className="border rounded-lg px-2 py-2" />
-            <input placeholder="IGST%" className="border rounded-lg px-2 py-2" />
-            <button className="bg-black text-white rounded-lg">ADD</button>
+          {/* ITEM ENTRY */}
+          <div className="flex flex-wrap items-center gap-3 border p-3 rounded bg-gray-50 min-w-0">
+
+            <span className="font-medium">ITEM</span>
+            <input className="border px-3 py-2 rounded flex-1 min-w-[180px]" />
+
+            <span>HSN</span>
+            <input className="border px-3 py-2 w-24 rounded shrink-0" defaultValue="8448" />
+
+            <span>QTY</span>
+            <input className="border px-3 py-2 w-20 rounded shrink-0" />
+
+            <span>PRICE</span>
+            <input className="border px-3 py-2 w-24 rounded shrink-0" defaultValue="0" />
+
+            <span>DISC</span>
+            <input className="border px-3 py-2 w-20 rounded shrink-0" defaultValue="0" />
+
+            <span>UOM</span>
+            <input className="border px-3 py-2 w-20 rounded shrink-0" defaultValue="Nos" />
+
+            <span>PART NO</span>
+            <input className="border px-3 py-2 w-28 rounded shrink-0" />
+
+            <button className="border px-4 py-2 bg-white rounded shrink-0 hover:bg-gray-100">
+              ADD
+            </button>
           </div>
 
-          <div className="flex justify-between items-center mb-3">
-            <input placeholder="CGST%" className="border rounded-lg px-2 py-2 w-40" />
-            <button className="border px-4 py-1 rounded-lg">CLEAR</button>
+          {/* SELECTED ITEM */}
+          <div className="border px-3 py-2 text-sm bg-gray-50 rounded">
+            338 PACKAGE SENSOR
           </div>
 
-          {/* Table */}
-          <table className="w-full text-sm border-t">
-            <thead className="text-gray-500">
-              <tr>
-                <th className="py-2 text-left">S.NO</th>
-                <th>ITEM NAME</th>
-                <th>PRICE</th>
-                <th>QTY</th>
-                <th>AMOUNT</th>
-                <th>IGST%</th>
-                <th>IGST AMT</th>
-                <th>CGST%</th>
-                <th>CGST AMT</th>
-                <th>HSN</th>
-                <th>ACTION</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td colSpan="11" className="text-center py-6 text-gray-400">
-                  No items added yet
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          {/* TABLE */}
+          <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-[900px] border text-sm">
+              <thead>
+                <tr className="bg-gray-100">
+                  <th className="border px-2 py-2">ITEM NAME</th>
+                  <th className="border px-2 py-2">PRICE</th>
+                  <th className="border px-2 py-2">QTY</th>
+                  <th className="border px-2 py-2">AMOUNT</th>
+                  <th className="border px-2 py-2">DISC</th>
+                  <th className="border px-2 py-2">IGST</th>
+                  <th className="border px-2 py-2">IGST AMT</th>
+                  <th className="border px-2 py-2">PARTNO</th>
+                  <th className="border px-2 py-2">UOM</th>
+                  <th className="border px-2 py-2">NET</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colSpan="10" className="text-center py-4 text-gray-400">
+                    No items
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
         </div>
 
-        {/* Calculation Section */}
-        <div className="mt-6 border rounded-xl bg-gray-50 p-6">
-          <div className="flex justify-end">
-            <div className="w-full max-w-md text-sm space-y-3">
+        {/* BOTTOM */}
+        <div className="border-t pt-3 mt-3 space-y-3 min-w-0">
 
-              <div className="flex justify-between">
-                <span className="text-gray-600">Subtotal:</span>
-                <span>₹0.00</span>
-              </div>
+          {/* TOTAL */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
 
-              <div className="flex justify-between">
-                <span className="text-gray-600">Total Discount:</span>
-                <span>₹0.00</span>
-              </div>
+            <div className="flex gap-2">
+              <button className="border px-4 py-2 rounded">CLEAR</button>
+              <button className="border px-4 py-2 rounded">DISCOUNT</button>
+            </div>
 
-              <div className="flex justify-between">
-                <span className="text-gray-600">Total IGST:</span>
-                <span>₹0.00</span>
-              </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <span>TOTAL</span>
+              <input className="border px-3 py-2 w-24 rounded" value="0" />
 
-              <div className="flex justify-between">
-                <span className="text-gray-600">Total CGST:</span>
-                <span>₹0.00</span>
-              </div>
+              <span>TRANSPORT</span>
+              <input className="border px-3 py-2 w-24 rounded" value="0" />
 
-              <div className="border-t pt-3 flex justify-between items-center">
-                <span className="font-semibold text-base">Grand Total:</span>
-                <span className="font-bold text-blue-600 text-lg">₹0.00</span>
-              </div>
+              <span>TAXABLE</span>
+              <input className="border px-3 py-2 w-24 rounded" value="0.00" />
 
+              <span>ROUND OFF</span>
+              <input className="border px-3 py-2 w-24 rounded" value="0" />
+
+              <span>GRAND TOTAL</span>
+              <input className="border px-3 py-2 w-28 rounded" value="0.00" />
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Footer */}
-      <div className="mt-auto pt-4 text-sm text-gray-500 flex justify-between">
-        <span>Admin User | {new Date().toLocaleString()}</span>
-        <span>© 2026 PCB Service ERP. Version 1.0.</span>
+          {/* GST */}
+          <div className="flex flex-wrap items-center gap-4">
+            <span>IGST</span>
+            <input className="border px-3 py-2 w-24 rounded" value="0" />
+
+            <span>CGST</span>
+            <input className="border px-3 py-2 w-24 rounded" value="0" />
+
+            <span>SGST</span>
+            <input className="border px-3 py-2 w-24 rounded" value="0" />
+          </div>
+
+          {/* FOOTER */}
+          <div className="flex flex-wrap items-center justify-between border-t pt-2 gap-2 text-sm text-gray-600">
+            <div className="flex items-center gap-2 min-w-0">
+              <span>SELECT DC NO :</span>
+              <input
+                className="border px-3 py-2 rounded flex-1 min-w-[150px] max-w-[250px]"
+                placeholder="Enter / Search DC No"
+              />
+            </div>
+
+            <span>
+              Admin | {new Date().toLocaleString()}
+            </span>
+          </div>
+
+        </div>
+
       </div>
     </div>
   );

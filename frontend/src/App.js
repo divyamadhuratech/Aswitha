@@ -4,7 +4,8 @@ import Home from "./components/pages/Dashboard/dashboard";
 import General from "./components/pages/Genral/general";
 import PurchaseHome from "./components/pages/Purchase/purchasehome";
 import {Toaster} from "react-hot-toast";
-import ProductionStock from "./components/pages/Production/productionstock";
+import ProductionHome from './components/pages/Production/ProductionHome'
+import ProductionLayout from "./components/pages/Production/ProductionLayout";
 import SalesModule from "./components/pages/Sales/salesmodule";
 import ServiceModule from "./components/pages/Services/ServiceModule";
 import Reports from "./components/pages/Reports/reports";
@@ -13,15 +14,24 @@ import Spare from "./components/pages/Genral/sparedetails";
 import Employee from "./components/pages/Genral/employee";
 import Servicemodel from "./components/pages/Genral/servicedata";
 import ExpenseData from "./components/pages/Genral/expensedata";
- import PurchaseLayout from "./components/layout/purchaselayout";
- import Stock from "./components/pages/Purchase/stockpage";
- import SupplierBills from "./components/pages/Purchase/supplierbills";
- import Purchasereports from "./components/pages/Purchase/purchasereport";
+import PurchaseLayout from "./components/layout/purchaselayout";
+import Stock from "./components/pages/Purchase/stockpage";
+import SupplierBills from "./components/pages/Purchase/supplierbills";
+import Purchasereports from "./components/pages/Purchase/purchasereport";
 import Taxpurchaseentry from "./components/pages/Purchase/Taxpurchaseentry";
 import Purchaseorder from "./components/pages/Purchase/Purchaseorder";
 import Billpayment from "./components/pages/Purchase/Billpayment";
 import Debitnote from "./components/pages/Purchase/Debitnote";
 import SupplierAdvance from "./components/pages/Purchase/SupplierAdvance";
+import Pstock from "./components/pages/Production/Pstock";
+import Entry from "./components/pages/Production/ProductionEntry";
+import SalesLayout from "./components/pages/Sales/SalesLayout";
+import Quotations from "./components/pages/Sales/Quotations";
+import PerformInvoice from "./components/pages/Sales/PerformInvoice";
+import SalesDcEntry from "./components/pages/Sales/SalesDcEntry";
+import SalesInvoice from "./components/pages/Sales/SalesInvoice";
+
+
 function App() {
 
   if(!localStorage.getItem("adminPassword")){
@@ -55,8 +65,20 @@ function App() {
             <Route path="supplier" element={<SupplierAdvance/>}/>
           </Route>
 
-          <Route path="production" element={<ProductionStock />}/>
-          <Route path="sales" element={<SalesModule/>}/>
+<Route path="production" element={<ProductionLayout />}>
+  <Route index element={<ProductionHome />} />
+  <Route path="pstock" element={<Pstock />} />
+  <Route path="entry" element={<Entry/>} />
+</Route>
+
+      <Route  path="sales" element={<SalesLayout />}>
+          <Route index element={<SalesModule/>}/>
+          <Route path="quotations" element={<Quotations/>}/>
+          <Route path="perform" element={<PerformInvoice/>}/>
+          <Route  path="sde" element={<SalesDcEntry/>}/>
+          <Route path="slsinvc" element={<SalesInvoice/>}/>
+      </Route>
+        
           <Route path="services" element={<ServiceModule/>}/>
           <Route path="reports" element={<Reports/>}/>
         </Route>
@@ -64,6 +86,4 @@ function App() {
     </BrowserRouter>
   );
 }
-
-
 export default App;
